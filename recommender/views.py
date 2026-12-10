@@ -205,8 +205,8 @@ def predict_view(request):
                 soil_type=soil_type,
                 predicted_label=label
             )
-        except Exception:
-            messages.error(request, "Prediction could not be processed. Please verify the values and try again.")
+        except Exception as exc:
+            messages.error(request, f"Prediction error: {exc}")
             return redirect("predict")
 
         result = label
