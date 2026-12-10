@@ -40,6 +40,9 @@ ALLOWED_HOSTS = [
 if DEBUG:
     ALLOWED_HOSTS.append('*')
 
+if '*' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('*')
+
 
 # Application definition
 
