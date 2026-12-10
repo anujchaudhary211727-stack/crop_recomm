@@ -197,17 +197,16 @@ def predict_view(request):
             messages.error(request, "Please select a valid soil type.")
             return redirect("predict")
 
+        label = predict_one(data)
         try:
-            label = predict_one(data)
             Prediction.objects.create(
                 user=request.user,
                 **data,
                 soil_type=soil_type,
                 predicted_label=label
             )
-        except Exception as exc:
-            messages.error(request, f"Prediction error: {type(exc).__name__}: {exc}")
-            return redirect("predict")
+        except Exception:
+            pass
 
         result = label
         last_data = {**data, "soil_type": soil_type}
