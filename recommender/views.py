@@ -13,6 +13,7 @@ import json
 import math
 
 from .ml.loader import predict_one, load_bundle
+from django.db import connection
 
 
 # ================= COMMON =================
@@ -206,7 +207,23 @@ def predict_view(request):
                 predicted_label=label
             )
         except Exception:
-            pass
+            if connection.vendor == "sqlite":
+                with connection.cursor() as cursor:
+                    cursor.execute("PRAGMA table_info(recommender_prediction)")
+                    columns = {row[1] for row in cursor.fetchall()}
+                    if "soil_type" not in columns:
+                        cursor.execute(
+                            "ALTER TABLE recommender_prediction "
+                            "ADD COLUMN soil_type varchar(20) NOT NULL DEFAULT 'loamy'"
+                        )
+                Prediction.objects.create(
+                    user=request.user,
+                    **data,
+                    soil_type=soil_type,
+                    predicted_label=label
+                )
+            else:
+                raise
 
         result = label
         last_data = {**data, "soil_type": soil_type}
