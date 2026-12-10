@@ -30,9 +30,15 @@ DEBUG = config('DEBUG', default='True').lower() in ('1', 'true', 'yes')
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in config('ALLOWED_HOSTS', default='localhost,127.0.0.1,.onrender.com').split(',')
+    for host in config(
+        'ALLOWED_HOSTS',
+        default='*,localhost,127.0.0.1,crop-recomm-c1zu.onrender.com,.onrender.com',
+    ).split(',')
     if host.strip()
 ]
+
+if DEBUG:
+    ALLOWED_HOSTS.append('*')
 
 
 # Application definition
@@ -132,7 +138,12 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # CSRF and Security Settings for production
 CSRF_TRUSTED_ORIGINS = [
-    "https://crop-recomm-c1zu.onrender.com",
+    origin.strip()
+    for origin in config(
+        'CSRF_TRUSTED_ORIGINS',
+        default='https://crop-recomm-c1zu.onrender.com',
+    ).split(',')
+    if origin.strip()
 ]
 
 # Default primary key field type
@@ -141,12 +152,3 @@ CSRF_TRUSTED_ORIGINS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/login/'
-
-# Accept Render hostnames and explicitly allow the deployed hostname.
-# Keep '*' only as a local-development fallback; set ALLOWED_HOSTS in Render for production.
-ALLOWED_HOSTS = [
-    "crop-recomm-c1zu.onrender.com",
-    "localhost",
-    "127.0.0.1",
-    "*",
-]
