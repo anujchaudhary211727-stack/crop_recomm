@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: crop-recommender
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn crop_site.wsgi:application"
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
+      - key: ALLOWED_HOSTS
+        value: crop-recomm-c1zu.onrender.com,.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://crop-recomm-c1zu.onrender.com
