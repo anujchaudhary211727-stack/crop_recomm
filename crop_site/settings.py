@@ -26,9 +26,13 @@ from decouple import config
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-ykl!%dp0g-n(j(hg$2t26geffnc$2%s0d-mub+#pzj^q!ph3)8')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default='False') == 'True'
+DEBUG = config('DEBUG', default='True').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = [host.strip() for host in config('ALLOWED_HOSTS', default='localhost,127.0.0.1,*.onrender.com').split(',')]
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in config('ALLOWED_HOSTS', default='localhost,127.0.0.1,.onrender.com').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -125,13 +129,21 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 # WhiteNoise Configuration
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+
 # CSRF and Security Settings for production
-CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='https://*.onrender.com').split(',')
+CSRF_TRUSTED_ORIGINS = [
+    "https://crop-recomm-c1zu.onrender.com",
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_URL ='/login/'
+LOGIN_URL = '/login/'
 
+ALLOWED_HOSTS = [
+    "crop-recomm-c1zu.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]

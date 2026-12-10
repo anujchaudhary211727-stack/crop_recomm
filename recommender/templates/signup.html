@@ -33,7 +33,7 @@
                         <label class="form-lable"> Full Name</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-solid fa-user"></i> </span>
-                           <input type="text" name="name" class="form-control" placeholder="Enter your name">
+                           <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
                         </div>
                     </div>
                       <div class="col-md-12">
@@ -47,14 +47,14 @@
                         <label class="form-lable">Email </label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-solid fa-envelope"></i> </span>
-                           <input type="email" name="email" class="form-control" placeholder="Enter your email id"/>
+                           <input type="email" name="email" class="form-control" placeholder="Enter your email id" required/>
                         </div>
                     </div>
                         <div class="col-md-12">
                         <label class="form-lable"> password <span class="text-muted small">(min 6 chars)</span></label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-solid fa-key"></i> </span>
-                           <input type="password" name="password" id="pwd1" class="form-control" placeholder="Enter your password"/>
+                           <input type="password" name="password" id="pwd1" class="form-control" placeholder="Enter your password" required/>
                            <button class="btn btn-outline-secondary" type="button" id="togglePwd1" title="show/hide">
                            <i class="fa-solid fa-eye"></i>
                            </button>
@@ -65,7 +65,7 @@
                         <label class="form-lable"> Confirm password </label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-solid fa-shield"></i> </span>
-                           <input type="password" id="pwd2" class="form-control" placeholder="Enter your password"/>
+                           <input type="password" name="confirm_password" id="pwd2" class="form-control" placeholder="Confirm your password" required/>
                            <button class="btn btn-outline-secondary" type="button" id="togglePwd2" title="show/hide">
                            <i class="fa-solid fa-eye"></i>
                            </button>
@@ -74,7 +74,7 @@
                      <div class="col-md-12">
                        
                         <div class="form-check">
-                           <input type="checkbox" id="agree" class="form-check-input"/>
+                           <input type="checkbox" id="agree" name="agree" class="form-check-input" required/>
                            <label class="form-check-label"> I agree to the <a href="#"> terms & privacy </a></label>
 
                         </div>

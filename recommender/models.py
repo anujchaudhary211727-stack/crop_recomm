@@ -19,6 +19,7 @@ class Prediction(models.Model):
     humidity = models.FloatField()
     ph = models.FloatField()
     rainfall = models.FloatField()
+    soil_type = models.CharField(max_length=20, default="loamy")
     predicted_label = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
 

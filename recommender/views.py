@@ -30,33 +30,44 @@ def home(request):
 # ================= SIGNUP =================
 def signup_view(request):
     if request.method == "POST":
-        name = request.POST.get("name")
-        phone = request.POST.get("phone")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
+        name = request.POST.get("name", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        email = request.POST.get("email", "").strip().lower()
+        password = request.POST.get("password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+        agree = request.POST.get("agree")
 
-        if not all([name, phone, email, password]):
+        if not all([name, phone, email, password, confirm_password]):
             messages.error(request, "Please fill all required fields.")
+            return redirect("signup")
+
+        if password != confirm_password:
+            messages.error(request, "Passwords do not match.")
             return redirect("signup")
 
         if len(password) < 6:
             messages.error(request, "Password should be at least 6 characters.")
             return redirect("signup")
 
+        if not agree:
+            messages.error(request, "You must agree to the terms and privacy policy.")
+            return redirect("signup")
+
         if User.objects.filter(username=email).exists():
             messages.error(request, "Account already exists with this email.")
             return redirect("signup")
 
-        user = User.objects.create_user(username=email, password=password)
-
         first, last = (name.split(" ", 1) + [""])[:2]
-        user.first_name = first
-        user.last_name = last
-        user.save()
-
+        user = User.objects.create_user(
+            username=email,
+            email=email,
+            password=password,
+            first_name=first,
+            last_name=last,
+        )
         UserProfile.objects.create(user=user, phone=phone)
-
         login(request, user)
+
         messages.success(request, "Account created successfully!")
         return redirect("predict")
 
@@ -66,17 +77,30 @@ def signup_view(request):
 # ================= LOGIN =================
 def login_view(request):
     if request.method == "POST":
-        username = request.POST.get("email")
-        password = request.POST.get("password")
+        identifier = request.POST.get("email", "").strip().lower()
+        password = request.POST.get("password", "")
 
-        user = authenticate(request, username=username, password=password)
+        account = (
+            User.objects.filter(email__iexact=identifier).first()
+            or User.objects.filter(username__iexact=identifier).first()
+        )
+
+        user = authenticate(
+            request,
+            username=account.username if account else identifier,
+            password=password,
+        )
 
         if not user:
             messages.error(request, "Invalid Login Credentials")
             return redirect("login")
 
+        if user.is_staff:
+            messages.error(request, "Admin accounts must use the admin login page.")
+            return redirect("login")
+
         login(request, user)
-        messages.success(request, "Logged in successfully!")
+        messages.success(request, "Login successful!")
         return redirect("predict")
 
     return render(request, "login.html")
@@ -90,11 +114,49 @@ def logout_view(request):
 
 
 # ================= PREDICT =================
+def build_prediction_guidance(data, soil_type):
+    guidance = {}
+
+    soil_advice = {
+        "sandy": "Improve water retention with compost or well-rotted manure and irrigate in shorter, more frequent intervals.",
+        "loamy": "This is generally fertile and well-drained. Maintain organic matter and avoid over-irrigation.",
+        "clayey": "Improve drainage with organic matter and avoid working the soil when it is wet.",
+        "silty": "Maintain soil structure with mulch and avoid compaction; irrigate evenly.",
+        "peaty": "Improve drainage if needed and test pH regularly before liming or fertilizing.",
+        "chalky": "Test micronutrients regularly and add suitable organic amendments to improve nutrient availability.",
+    }
+    guidance["soil"] = soil_advice.get(soil_type, "Test and maintain suitable soil conditions before sowing.")
+
+    if data["ph"] < 5.5:
+        guidance["ph"] = "Soil pH is acidic. Test the soil and consider lime treatment before planting, based on an agricultural expert's recommendation."
+    elif data["ph"] > 7.5:
+        guidance["ph"] = "Soil pH is alkaline. Test soil nutrients and use suitable amendments or crop-specific practices."
+    else:
+        guidance["ph"] = "Soil pH is within a suitable range for many crops. Retest after major amendments."
+
+    low_nutrients = [name for name in ("N", "P", "K") if data[name] < 20]
+    if low_nutrients:
+        guidance["nutrients"] = "The {} value(s) may be low. Confirm with a soil test before applying fertilizer.".format(", ".join(low_nutrients))
+    else:
+        guidance["nutrients"] = "N-P-K levels appear adequate. Apply fertilizer in balanced quantities and avoid excess use."
+
+    if data["rainfall"] < 50:
+        guidance["water"] = "Low rainfall is recorded. Use an irrigation schedule and mulch to reduce water loss."
+    elif data["humidity"] > 85:
+        guidance["water"] = "High humidity may increase disease risk. Use good drainage, air circulation, and disease monitoring."
+    else:
+        guidance["water"] = "Use water according to the crop stage; avoid both water stress and waterlogging."
+
+    guidance["monitor"] = "Before sowing, confirm the recommendation with a local agricultural officer and consider local climate, seed quality, and market demand."
+    return guidance
+
+
 @login_required
 def predict_view(request):
     feature_order = load_bundle()["feature_cols"]
     result = None
     last_data = None
+    prediction_guidance = None
 
     if request.method == "POST":
         data = {}
@@ -112,16 +174,24 @@ def predict_view(request):
             messages.error(request, "Please enter valid numeric values.")
             return redirect("predict")
 
+        soil_type = request.POST.get("soil_type", "").strip().lower()
+        allowed_soil_types = {"sandy", "loamy", "clayey", "silty", "peaty", "chalky"}
+        if soil_type not in allowed_soil_types:
+            messages.error(request, "Please select a valid soil type.")
+            return redirect("predict")
+
         label = predict_one(data)
 
         Prediction.objects.create(
             user=request.user,
             **data,
+            soil_type=soil_type,
             predicted_label=label
         )
 
         result = label
-        last_data = data
+        last_data = {**data, "soil_type": soil_type}
+        prediction_guidance = build_prediction_guidance(data, soil_type)
         messages.success(request, f"Recommended Crop: {label}")
 
     return render(request, "predict.html", locals())
@@ -217,8 +287,12 @@ def admin_login_view(request):
             messages.error(request, "You are not authorized for admin panel")
             return redirect("admin_login")
 
+        if not user.email:
+            messages.error(request, "Admin account has no email address configured.")
+            return redirect("admin_login")
+
         login(request, user)
-        messages.success(request, "Admin Login Successful")
+        messages.success(request, "Admin login successful!")
         return redirect("admin_dashboard")
 
     return render(request, "admin_login.html")

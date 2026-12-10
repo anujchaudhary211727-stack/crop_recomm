@@ -28,6 +28,18 @@
                 {% endif %}
                         </div>
                         {% endfor %}
+                        <div class="col-md-4">
+                            <label class="form-lable text-uppercase">Soil Type</label>
+                            <select name="soil_type" class="form-select" required>
+                                <option value="">Select soil type</option>
+                                <option value="sandy">Sandy</option>
+                                <option value="loamy">Loamy</option>
+                                <option value="clayey">Clayey</option>
+                                <option value="silty">Silty</option>
+                                <option value="peaty">Peaty</option>
+                                <option value="chalky">Chalky</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="d-flex flex-wrap gap-2 mt-3">
                         <button type="submit" class="btn btn-success">
@@ -43,10 +55,46 @@
                 </form>
                 {% if result %}
                 <hr>
-                <div class="alert alert-success">
-                    Recommended Crop:  <strong>{{result|title}}</strong>
+                <div class="alert alert-success d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-seedling fs-4 me-3"></i>
+                    <div>
+                        <div class="small text-uppercase">Recommended Crop</div>
+                        <strong class="fs-5">{{ result|title }}</strong>
+                    </div>
                 </div>
-                 {% endif %}
+
+                {% if prediction_guidance %}
+                <div class="card border-success border-opacity-25 mb-3">
+                    <div class="card-header bg-success-subtle">
+                        <i class="fa-solid fa-route me-2"></i>
+                        <strong>Prediction Guidance</strong>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <h6><i class="fa-solid fa-mountain text-success me-2"></i>Soil</h6>
+                                <p class="small text-muted mb-0">{{ prediction_guidance.soil }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fa-solid fa-flask-vial text-success me-2"></i>Soil pH</h6>
+                                <p class="small text-muted mb-0">{{ prediction_guidance.ph }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fa-solid fa-leaf text-success me-2"></i>Nutrients</h6>
+                                <p class="small text-muted mb-0">{{ prediction_guidance.nutrients }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fa-solid fa-droplet text-success me-2"></i>Water</h6>
+                                <p class="small text-muted mb-0">{{ prediction_guidance.water }}</p>
+                            </div>
+                        </div>
+                        <div class="alert alert-warning small mt-3 mb-0">
+                            <i class="fa-solid fa-circle-exclamation me-2"></i>{{ prediction_guidance.monitor }}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endif %}
 
                   {% if last_data %}
                 <div class="small text-muted">
@@ -77,6 +125,62 @@
         </div>
     </div>
 
+    <div class="card shadow-sm border-0 mt-3" id="weatherCard">
+        <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h5 class="mb-0"><i class="fa-solid fa-cloud-sun text-warning me-2"></i>Today's Weather</h5>
+                <button type="button" class="btn btn-sm btn-outline-success" id="btnWeather" title="Get local weather">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+            </div>
+            <div id="weatherLoading" class="small text-muted">
+                Allow location access to load the local forecast.
+            </div>
+            <div id="weatherForecast" class="d-none">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="display-6 me-3" id="weatherIcon">🌤️</div>
+                    <div>
+                        <div class="fw-bold" id="weatherCondition">Loading...</div>
+                        <div class="small text-muted" id="weatherLocation">Current location</div>
+                    </div>
+                </div>
+                <div class="row g-2 small">
+                    <div class="col-6">
+                        <div class="border rounded p-2 h-100">
+                            <i class="fa-solid fa-temperature-half text-danger me-1"></i>
+                            <span class="text-muted">Temperature</span>
+                            <div class="fw-semibold" id="weatherTemperature">--</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded p-2 h-100">
+                            <i class="fa-solid fa-droplet text-primary me-1"></i>
+                            <span class="text-muted">Humidity</span>
+                            <div class="fw-semibold" id="weatherHumidity">--</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded p-2 h-100">
+                            <i class="fa-solid fa-cloud-rain text-info me-1"></i>
+                            <span class="text-muted">Rainfall</span>
+                            <div class="fw-semibold" id="weatherRainfall">--</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded p-2 h-100">
+                            <i class="fa-solid fa-percent text-success me-1"></i>
+                            <span class="text-muted">Rain chance</span>
+                            <div class="fw-semibold" id="weatherRainChance">--</div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-success btn-sm w-100 mt-3" id="btnUseWeather">
+                    <i class="fa-solid fa-arrow-down me-1"></i>Use weather in prediction
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div class="card shadow-sm border-0 mt-3">
         <div class="card-body">
             <h6 class="mb-2"><i class="fa-solid fa-circle-question"></i> What is N-P-K?</h6>
@@ -90,16 +194,106 @@
 <script>
     (function(){ //IIFE(Immediately Invoked Function Expression)
     const form = document.getElementById('predictForm')
-    const inputs = form ? form.querySelectorAll('input[name]') : [];
-    const sample = {N:90,P:40,K:40,temperature:20,humidity:80,ph:7,rainfall:200}
+    const inputs = form ? form.querySelectorAll('input[name], select[name]') : [];
+    const sample = {N:90,P:40,K:40,temperature:20,humidity:80,ph:7,rainfall:200,soil_type:'loamy'}
+    let weatherValues = null;
 
     document.getElementById('btnSample')?.addEventListener('click',() => {
       inputs.forEach(inp=>{
         const key = inp.name;
         if(sample[key] !== undefined) inp.value = sample[key];
       });
-      swal.fire({icon:'info',title:'sample filled'});
+      Swal.fire({icon:'info', title:'Sample values filled'});
     })
-    })();
+
+    const weatherInfo = code => {
+        if (code === 0) return ['☀️', 'Clear sky'];
+        if (code === 1) return ['🌤️', 'Mostly clear'];
+        if (code === 2) return ['⛅', 'Partly cloudy'];
+        if (code === 3) return ['☁️', 'Overcast'];
+        if ([45, 48].includes(code)) return ['🌫️', 'Foggy'];
+        if ([51, 53, 55, 56, 57].includes(code)) return ['🌦️', 'Drizzle'];
+        if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return ['🌧️', 'Rain'];
+        if ([71, 73, 75, 77, 85, 86].includes(code)) return ['🌨️', 'Snow'];
+        if ([95, 96, 99].includes(code)) return ['⛈️', 'Thunderstorm'];
+        return ['🌤️', 'Local weather'];
+    };
+
+    async function loadWeather() {
+        const loading = document.getElementById('weatherLoading');
+        const forecast = document.getElementById('weatherForecast');
+
+        if (!navigator.geolocation) {
+            loading.textContent = 'Location access is not supported by this browser.';
+            return;
+        }
+
+        loading.textContent = 'Getting your location...';
+
+        navigator.geolocation.getCurrentPosition(async position => {
+            const {latitude, longitude} = position.coords;
+            loading.textContent = 'Loading today\'s forecast...';
+
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=auto&forecast_days=1`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Weather service unavailable');
+
+                const data = await response.json();
+                const temperature = data.current?.temperature_2m;
+                const humidity = data.current?.relative_humidity_2m;
+                const code = data.daily?.weather_code?.[0] ?? 0;
+                const rainfall = data.daily?.precipitation_sum?.[0] ?? 0;
+                const rainChance = data.daily?.precipitation_probability_max?.[0] ?? 0;
+                const maxTemperature = data.daily?.temperature_2m_max?.[0];
+                const minTemperature = data.daily?.temperature_2m_min?.[0];
+                const [icon, condition] = weatherInfo(code);
+
+                weatherValues = {
+                    temperature: temperature != null ? temperature : ((maxTemperature + minTemperature) / 2),
+                    humidity: humidity != null ? humidity : 60,
+                    rainfall
+                };
+
+                document.getElementById('weatherIcon').textContent = icon;
+                document.getElementById('weatherCondition').textContent = condition;
+                document.getElementById('weatherLocation').textContent =
+                    `${latitude.toFixed(2)}, ${longitude.toFixed(2)} • ${data.timezone_abbreviation || data.timezone || 'Local time'}`;
+                document.getElementById('weatherTemperature').textContent =
+                    `${temperature != null ? temperature.toFixed(1) : '--'} °C`;
+                document.getElementById('weatherHumidity').textContent =
+                    `${humidity != null ? humidity : '--'}%`;
+                document.getElementById('weatherRainfall').textContent = `${rainfall.toFixed(1)} mm`;
+                document.getElementById('weatherRainChance').textContent = `${rainChance}%`;
+
+                loading.classList.add('d-none');
+                forecast.classList.remove('d-none');
+            } catch (error) {
+                loading.textContent = 'Could not load the forecast. Please try again.';
+                forecast.classList.add('d-none');
+            }
+        }, () => {
+            loading.textContent = 'Location access denied. Enable location and try again.';
+        }, {enableHighAccuracy:false, timeout:10000, maximumAge:300000});
+    }
+
+    document.getElementById('btnWeather')?.addEventListener('click', loadWeather);
+
+    document.getElementById('btnUseWeather')?.addEventListener('click', () => {
+        if (!weatherValues) return;
+
+        const temperature = form.querySelector('[name="temperature"]');
+        const humidity = form.querySelector('[name="humidity"]');
+        const rainfall = form.querySelector('[name="rainfall"]');
+
+        if (temperature) temperature.value = Number(weatherValues.temperature.toFixed(1));
+        if (humidity) humidity.value = Number(weatherValues.humidity.toFixed(1));
+        if (rainfall) rainfall.value = Number(weatherValues.rainfall.toFixed(1));
+
+        Swal.fire({icon:'success', title:'Today\'s weather added to the prediction'});
+    });
+
+    if (window.location.protocol !== 'file:') loadWeather();
+})();
 </script>
 {% endblock %}
