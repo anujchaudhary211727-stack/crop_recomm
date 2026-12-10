@@ -13,6 +13,6 @@ services:
       - key: DEBUG
         value: false
       - key: ALLOWED_HOSTS
-        value: crop-recomm-c1zu.onrender.com,.onrender.com
+        value: "*,.onrender.com,crop-recomm-c1zu.onrender.com"
       - key: CSRF_TRUSTED_ORIGINS
         value: https://crop-recomm-c1zu.onrender.com
