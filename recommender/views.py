@@ -154,7 +154,7 @@ def build_prediction_guidance(data, soil_type):
 
 @login_required
 def predict_view(request):
-    feature_order = load_bundle()["feature_cols"]
+    feature_order = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
     result = None
     last_data = None
     prediction_guidance = None
