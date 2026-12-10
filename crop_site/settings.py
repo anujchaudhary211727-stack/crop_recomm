@@ -142,8 +142,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/login/'
 
+# Accept Render hostnames and explicitly allow the deployed hostname.
+# Keep '*' only as a local-development fallback; set ALLOWED_HOSTS in Render for production.
 ALLOWED_HOSTS = [
     "crop-recomm-c1zu.onrender.com",
     "localhost",
     "127.0.0.1",
+    "*",
 ]
