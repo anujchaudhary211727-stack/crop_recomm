@@ -25,7 +25,11 @@ def predict_one(feature_dict):
     model = bundle["model"]
     order = bundle["feature_cols"]
 
-    x = [[float(feature_dict[c]) for c in order]]
+    missing = [column for column in order if column not in feature_dict]
+    if missing:
+        raise ValueError("Missing model features: {}".format(", ".join(missing)))
+
+    x = [[float(feature_dict[column]) for column in order]]
     pred = model.predict(x)[0]
 
-    return pred 
+    return str(pred)

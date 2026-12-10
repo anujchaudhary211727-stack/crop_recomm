@@ -10,6 +10,7 @@ from django.db.models import Count
 from django.core.paginator import Paginator
 from datetime import timedelta
 import json
+import math
 
 from .ml.loader import predict_one, load_bundle
 
@@ -168,11 +169,27 @@ def predict_view(request):
                     messages.error(request, f"{c} is required")
                     return redirect("predict")
 
-                data[c] = float(value)
+                number = float(value)
+                if not math.isfinite(number):
+                    raise ValueError
+                data[c] = number
 
         except ValueError:
             messages.error(request, "Please enter valid numeric values.")
             return redirect("predict")
+
+        if data["humidity"] < 0 or data["humidity"] > 100:
+            messages.error(request, "Humidity must be between 0 and 100.")
+            return redirect("predict")
+
+        if data["ph"] < 0 or data["ph"] > 14:
+            messages.error(request, "Soil pH must be between 0 and 14.")
+            return redirect("predict")
+
+        for field in ("N", "P", "K", "temperature", "rainfall"):
+            if data[field] < 0:
+                messages.error(request, f"{field} cannot be negative.")
+                return redirect("predict")
 
         soil_type = request.POST.get("soil_type", "").strip().lower()
         allowed_soil_types = {"sandy", "loamy", "clayey", "silty", "peaty", "chalky"}
@@ -180,14 +197,17 @@ def predict_view(request):
             messages.error(request, "Please select a valid soil type.")
             return redirect("predict")
 
-        label = predict_one(data)
-
-        Prediction.objects.create(
-            user=request.user,
-            **data,
-            soil_type=soil_type,
-            predicted_label=label
-        )
+        try:
+            label = predict_one(data)
+            Prediction.objects.create(
+                user=request.user,
+                **data,
+                soil_type=soil_type,
+                predicted_label=label
+            )
+        except Exception:
+            messages.error(request, "Prediction could not be processed. Please verify the values and try again.")
+            return redirect("predict")
 
         result = label
         last_data = {**data, "soil_type": soil_type}
