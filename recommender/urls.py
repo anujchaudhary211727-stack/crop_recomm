@@ -18,6 +18,7 @@ urlpatterns = [
    path('admin_view_predictions/', admin_predictions_view, name='admin_view_predictions'),
    path('admin_delete_prediction/<int:id>/', admin_delete_prediction, name='admin_delete_prediction'),
    path('admin_change_password/',admin_change_password_view, name='admin_change_password'),
-   
-   
+   path('team-members/', team_members_view, name='team_members'),
+   path('development/', development_view, name='development'),
+   path('about/', about_view, name='about'),
 ]

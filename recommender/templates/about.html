@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="about-page mb-5">
+    <div class="text-center mb-5">
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-2">About the Project</span>
+        <h1 class="fw-bold team-page-title">Smart Crop Recommendation</h1>
+        <p class="text-muted mx-auto" style="max-width: 760px;">
+            An intelligent agriculture platform that helps farmers choose suitable crops using soil and weather information.
+        </p>
+    </div>
+
+    <div class="row g-4 align-items-center mb-5">
+        <div class="col-lg-6">
+            <img src="{% static 'images/3.jpeg' %}" class="img-fluid rounded-4 shadow-lg" alt="Crop recommendation project">
+        </div>
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-3">Our Purpose</h2>
+            <p class="text-muted">
+                The Crop Recommender is designed to make data-driven crop selection simple and accessible. Users enter nitrogen,
+                phosphorus, potassium, temperature, humidity, pH, rainfall, and soil type to receive a machine learning based suggestion.
+            </p>
+            <p class="text-muted mb-0">
+                The system also saves prediction history, provides soil and nutrient guidance, and gives administrators a secure
+                dashboard to monitor users and prediction activity.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <article class="development-card card h-100 border-0 text-center shadow-sm">
+                <div class="card-body p-4">
+                    <div class="development-icon mx-auto mb-3"><i class="fa-solid fa-bullseye"></i></div>
+                    <h5 class="fw-bold">Our Goal</h5>
+                    <p class="text-muted mb-0">Support informed crop choices and reduce the risk of unsuitable farming decisions.</p>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="development-card card h-100 border-0 text-center shadow-sm">
+                <div class="card-body p-4">
+                    <div class="development-icon mx-auto mb-3"><i class="fa-solid fa-seedling"></i></div>
+                    <h5 class="fw-bold">What It Offers</h5>
+                    <p class="text-muted mb-0">Crop predictions, soil guidance, account management, history, exports, and admin insights.</p>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="development-card card h-100 border-0 text-center shadow-sm">
+                <div class="card-body p-4">
+                    <div class="development-icon mx-auto mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h5 class="fw-bold">Safe & Private</h5>
+                    <p class="text-muted mb-0">Each user can securely access their own profile and prediction history.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="text-center mt-5 d-flex justify-content-center flex-wrap gap-2">
+        <a href="{% url 'team_members' %}" class="btn btn-outline-success px-4">
+            <i class="fa-solid fa-users me-2"></i>Meet the Team
+        </a>
+        <a href="{% url 'development' %}" class="btn btn-success px-4">
+            <i class="fa-solid fa-code me-2"></i>View Development
+        </a>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+            <!-- DEVELOPER DETAILS: Neeche naam, photo, email, phone aur social links edit karein -->
+            <article class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-4 p-4 text-center">
+                        <img src="{% static 'images/abc.jpg' %}" class="img-fluid rounded-circle shadow" style="width: 180px; height: 180px; object-fit: cover;" alt="Developer Photo">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body p-4">
+                            <span class="badge bg-success-subtle text-success mb-2">Developer</span>
+                            <h3 class="fw-bold mb-3">Anuj Kumar Chaudhary</h3>
+
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fa-solid fa-envelope text-success me-3"></i>
+                                <a href="mailto:anujchaudhary212217@gmail.com" class="text-decoration-none text-muted">anujchaudhary212217@gmail.com</a>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fa-solid fa-phone text-success me-3"></i>
+                                <a href="tel:7897860914" class="text-decoration-none text-muted">+91 7897860914</a>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fa-brands fa-instagram text-success me-3"></i>
+                                <a href="https://www.instagram.com/its.anujchaudhary21" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-muted">@its.anujchaudhary21</a>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fa-brands fa-github text-success me-3"></i>
+                                <a href="https://github.com/anujchaudhary212217-stack" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-muted">github.com/anujchaudhary212217-stack</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

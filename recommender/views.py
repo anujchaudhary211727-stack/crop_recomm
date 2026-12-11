@@ -26,7 +26,7 @@ def home(request):
     total_users = User.objects.filter(is_staff=False).count()
     total_predictions = Prediction.objects.count()
 
-    return render(request, "home.html",locals())
+    return render(request, "home.html", {"total_users": total_users, "total_predictions": total_predictions, "team_members": TEAM_MEMBERS})
 
 
 # ================= SIGNUP =================
@@ -459,6 +459,30 @@ def admin_change_password_view(request):
         return redirect("admin_change_password")
 
     return render(request, "admin_change_password.html")
+
+
+# ================= TEAM =================
+TEAM_MEMBERS = [
+    {"name": "Ravikant Diwakar", "course": "B.Tech | CSE", "college": "KIIT UNIVERSITY", "image": "images/1.jpeg"},
+    {"name": "Gaurav Kumar", "course": "B.Tech | CSE", "college": "KIIT UNIVERSITY", "image": "images/2.jpeg"},
+    {"name": "Amit Kumar", "course": "B.Tech | CSE", "college": "KIIT UNIVERSITY", "image": "images/3.jpeg"},
+    {"name": "Aditya Chaudhary", "course": "B.Tech | CSE", "college": "KIIT UNIVERSITY", "image": "images/4.jpeg"},
+    {"name": "Abhijit Kumar", "course": "B.Tech | CSE", "college": "KIIT UNIVERSITY", "image": "images/5.jpeg"},
+]
+
+
+def team_members_view(request):
+    return render(request, "team_members.html", {"team_members": TEAM_MEMBERS})
+
+
+# ================= DEVELOPMENT =================
+def development_view(request):
+    return render(request, "development.html")
+
+
+# ================= ABOUT =================
+def about_view(request):
+    return render(request, "about.html")
 
 
 

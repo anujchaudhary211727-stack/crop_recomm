@@ -135,6 +135,105 @@
     </div>
 </section>
 
+<!--========= TEAM MEMBERS ===========-->
+<section id="team-members" class="mb-5 py-4">
+    <div class="text-center mb-4">
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-2">Our Team</span>
+        <h2 class="fw-bold">Team Members</h2>
+        <p class="text-muted mb-0">The talented individuals shaping the AgriSens project.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <!-- TEAM MEMBER 1: Name, course, college, photo aur social links edit karein -->
+        <div class="col-sm-6 col-md-4 col-lg-4 col-xl-3">
+            <article class="team-card card h-100 border-0 text-center">
+                <div class="team-card-image">
+                    <img src="{% static 'images/abc.jpg' %}" height="200" width="200" alt="Anuj Kumar Chaudhary">
+                </div>
+                <div class="card-body px-3 pb-4">
+                    <h5 class="team-name fw-bold mb-2">Anuj Kumar Chaudhary</h5>
+                    <p class="team-course mb-1">Diploma | CSE</p>
+                    <p class="team-college mb-3">Mahatma Jyotiba Phule Government Polytechnic Kaushambi</p>
+                    <div class="team-socials">
+                        <a href="https://www.instagram.com/its.anujchaudhary21" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/anujkumar" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/anujchaudhary212217-stack!" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- TEAM MEMBER 2 -->
+        <div class="col-sm-6 col-md-4 col-lg-4 col-xl-3">
+            <article class="team-card card h-100 border-0 text-center">
+                <div class="team-card-image">
+                    <img src="{% static 'images/anuj2.jpeg' %}" height="200" width="200" alt="Anuj Kumar">
+                </div>
+                <div class="card-body px-3 pb-4">
+                    <h5 class="team-name fw-bold mb-2">Anuj Kumar</h5>
+                    <p class="team-course mb-1">Diploma | CSE</p>
+                    <p class="team-college mb-3">Mahatma Jyotiba Phule Government Polytechnic Kaushambi</p>
+                    <div class="team-socials">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- TEAM MEMBER 3 -->
+        <div class="col-sm-6 col-md-4 col-lg-4 col-xl-3">
+            <article class="team-card card h-100 border-0 text-center">
+                <div class="team-card-image">
+                    <img src="{% static 'images/anish.jpeg' %}" height="200" width="200" alt="Anish Maurya">
+                </div>
+                <div class="card-body px-3 pb-4">
+                    <h5 class="team-name fw-bold mb-2">Anish Maurya</h5>
+                    <p class="team-course mb-1">Diploma | CSE</p>
+                    <p class="team-college mb-3">Mahatma Jyotiba Phule Government Polytechnic Kaushambi</p>
+                    <div class="team-socials">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/anish_x" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- TEAM MEMBER 4 -->
+        <div class="col-sm-6 col-md-4 col-lg-4 col-xl-3">
+            <article class="team-card card h-100 border-0 text-center">
+                <div class="team-card-image">
+                    <img src="{% static 'images/sumit.jpeg' %}" height="200" width="200" alt="Sumit Prajapati">
+                </div>
+                <div class="card-body px-3 pb-4">
+                    <h5 class="team-name fw-bold mb-2">Sumit Prajapati</h5>
+                    <p class="team-course mb-1">Diploma | CSE</p>
+                    <p class="team-college mb-3">Mahatma Jyotiba Phule Government Polytechnic Kaushambi</p>
+                    <div class="team-socials">
+                        <a href="https://www.instagram.com/mr_sumit_gzp" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/mr_sumit_gzp" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="text-center mt-4 d-flex justify-content-center flex-wrap gap-2">
+        <a href="{% url 'team_members' %}" class="btn btn-success px-4">
+            <i class="fa-solid fa-users me-2"></i>View Team Page
+        </a>
+        <a href="{% url 'development' %}" class="btn btn-outline-success px-4">
+            <i class="fa-solid fa-code me-2"></i>View Development
+        </a>
+        <a href="{% url 'about' %}" class="btn btn-outline-success px-4">
+            <i class="fa-solid fa-circle-info me-2"></i>View About
+        </a>
+    </div>
+</section>
+
 <!--========= FOOTER ===========-->
 <footer class="mt-5 footer-gradient text-white rounded-top-4">
     <div class="container py-4">
@@ -146,9 +245,9 @@
 
             <div class="col-md-6 text-md-end mt-3 mt-md-0">
                 <div class="small">
-                    &copy; Designed & developed with 
-                    <span class="text-danger"><i class="fa-solid fa-"></i></span> 
-                    by ABC XYZ
+                    &copy; Designed &amp; developed with
+                    <span class="text-danger"><i class="fa-solid fa-heart"></i></span>
+                    by Crop Recommender Team
                 </div>
             </div>
         </div>

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Development{% endblock %}
+
+{% block content %}
+<section class="development-page mb-5 py-4">
+    <div class="text-center mb-5">
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-2">Project Development</span>
+        <h1 class="fw-bold team-page-title">Built with modern technology</h1>
+        <p class="text-muted mb-0">A complete crop recommendation system developed as a practical web application.</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+            <div class="development-card card h-100 shadow-sm border-0 text-center">
+                <div class="card-body p-4">
+                    <div class="development-icon mx-auto mb-3"><i class="fa-brands fa-python"></i></div>
+                    <h5 class="fw-bold">Backend</h5>
+                    <p class="text-muted mb-0">Python and Django power secure accounts, prediction storage, and admin features.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="development-card card h-100 shadow-sm border-0 text-center">
+                <div class="card-body p-4">
+                    <div class="development-icon mx-auto mb-3"><i class="fa-solid fa-brain"></i></div>
+                    <h5 class="fw-bold">Machine Learning</h5>
+                    <p class="text-muted mb-0">A Random Forest model analyzes soil and climate parameters to recommend crops.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="development-card card h-100 shadow-sm border-0 text-center">
+                <div class="card-body p-4">
+                    <div class="development-icon mx-auto mb-3"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h5 class="fw-bold">Frontend</h5>
+                    <p class="text-muted mb-0">Bootstrap and custom responsive styling provide a clean experience on every device.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'team_members' %}" class="btn btn-outline-success px-4">
+            <i class="fa-solid fa-users me-2"></i>View Team Members
+        </a>
+    </div>
+</section>
+{% endblock %}

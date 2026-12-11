@@ -20,55 +20,65 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto ">
-{% if user.is_authenticated and not user.is_staff %}
- <li class="nav-item">
-          <a class="nav-link active" href="{% url 'predict' %}"> <i class="fa-solid fa-flask"></i>Predict</a>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'home' %}"><i class="fa-solid fa-home me-1"></i>Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" href="{% url 'user_history' %}"> <i class="fa-solid fa-clock-rotate-left"></i>History</a>
-        </li>
-           <li class="nav-item">
-          <a class="nav-link active" href="{% url 'profile' %}"> <i class="fa-solid fa-user"></i>Profile</a>
+          <a class="nav-link active" href="{% url 'team_members' %}"><i class="fa-solid fa-users me-1"></i>Team Members</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" href="{% url 'change_password' %}"> <i class="fa-solid fa-key"></i>Change Password</a>
+          <a class="nav-link active" href="{% url 'development' %}"><i class="fa-solid fa-code me-1"></i>Development</a>
         </li>
-         <li class="nav-item">
-          <a class="nav-link active" href="{% url 'logout' %}"> <i class="fa-solid fa-right-from-bracket"></i>Logout</a>
-        </li>
-{% elif user.is_authenticated and user.is_staff %}
-<li class="nav-item">
-          <a class="nav-link active" href="{% url 'admin_dashboard' %}"> <i class="fa-solid fa-gauge"></i>Dashboard</a>
+
+        {% if user.is_authenticated and not user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'predict' %}"><i class="fa-solid fa-flask"></i> Predict</a>
         </li>
         <li class="nav-item">
-<a class="nav-link active" href="{% url 'admin_view_predictions' %}">
-    <i class="fa-solid fa-table"></i> Predictions
-</a>
-        </li>
-           <li class="nav-item">
-          <a class="nav-link active" href="{% url 'admin_users_view' %}"> <i class="fa-solid fa-users"></i>Users</a>
+          <a class="nav-link active" href="{% url 'user_history' %}"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" href="{% url 'admin_change_password' %}"> <i class="fa-solid fa-key"></i>change password</a>
-        </li>
-         <li class="nav-item">
-          <a class="nav-link active" href="{% url 'logout' %}"> <i class="fa-solid fa-right-from-bracket"></i>logout</a>
-        </li>
-{% else %}
-        <li class="nav-item">
-          <a class="nav-link active" href="{% url 'home' %}"> <i class="fa-solid fa-home"></i>Home</a>
+          <a class="nav-link active" href="{% url 'profile' %}"><i class="fa-solid fa-user"></i> Profile</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" href="{% url 'login' %}"> <i class="fa-solid fa-right-to-bracket"></i>Login</a>
-        </li>
-           <li class="nav-item">
-          <a class="nav-link active" href="{% url 'signup' %}"> <i class="fa-solid fa-user-plus"></i>signup</a>
+          <a class="nav-link active" href="{% url 'change_password' %}"><i class="fa-solid fa-key"></i> Change Password</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" href="{% url 'admin_login' %}"> <i class="fa-solid fa-lock"></i>Admin</a>
+          <a class="nav-link active" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </li>
-        {% endif%}
+
+        {% elif user.is_authenticated and user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'admin_dashboard' %}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'admin_view_predictions' %}"><i class="fa-solid fa-table"></i> Predictions</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'admin_users_view' %}"><i class="fa-solid fa-users"></i> Users</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'admin_change_password' %}"><i class="fa-solid fa-key"></i> Change Password</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </li>
+
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'login' %}"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'signup' %}"><i class="fa-solid fa-user-plus"></i> Signup</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'admin_login' %}"><i class="fa-solid fa-lock"></i> Admin</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'about' %}"><i class="fa-solid fa-circle-info me-1"></i>About</a>
+        </li>
       </ul>
       
     </div>
