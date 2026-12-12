@@ -21,8 +21,18 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav ms-auto">
+        {% if not user.is_authenticated %}
         <li class="nav-item">
           <a class="nav-link active" href="{% url 'home' %}"><i class="fa-solid fa-home me-1"></i>Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'login' %}"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'signup' %}"><i class="fa-solid fa-user-plus"></i> Signup</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'admin_login' %}"><i class="fa-solid fa-lock"></i> Admin</a>
         </li>
         <li class="nav-item">
           <a class="nav-link active" href="{% url 'team_members' %}"><i class="fa-solid fa-users me-1"></i>Team Members</a>
@@ -30,6 +40,10 @@
         <li class="nav-item">
           <a class="nav-link active" href="{% url 'development' %}"><i class="fa-solid fa-code me-1"></i>Development</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'about' %}"><i class="fa-solid fa-circle-info me-1"></i>About</a>
+        </li>
+        {% endif %}
 
         {% if user.is_authenticated and not user.is_staff %}
         <li class="nav-item">
@@ -65,20 +79,7 @@
           <a class="nav-link active" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </li>
 
-        {% else %}
-        <li class="nav-item">
-          <a class="nav-link active" href="{% url 'login' %}"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="{% url 'signup' %}"><i class="fa-solid fa-user-plus"></i> Signup</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="{% url 'admin_login' %}"><i class="fa-solid fa-lock"></i> Admin</a>
-        </li>
         {% endif %}
-        <li class="nav-item">
-          <a class="nav-link active" href="{% url 'about' %}"><i class="fa-solid fa-circle-info me-1"></i>About</a>
-        </li>
       </ul>
       
     </div>
@@ -93,14 +94,16 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 {% if messages %}
+  {% for m in messages %}
+  <div class="django-message" data-icon="{{ m.tags|default:'info' }}" data-title="{{ m|escapejs }}"></div>
+  {% endfor %}
   <script>
-    {% for m in messages %}
-    Swal.fire({
-      icon:'{{m.tags|default:"info" }}',
-      title: '{{ m }}'
+    document.querySelectorAll('.django-message').forEach(function (element) {
+      Swal.fire({
+        icon: element.dataset.icon,
+        title: element.dataset.title
+      });
     });
-    {% endfor %}
-    
   </script>
 {% endif %}
 </body>
